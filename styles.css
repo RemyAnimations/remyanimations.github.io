@@ -35,3 +35,7 @@
 .brand-mascot{--mascot-size:56px;display:block;position:relative;overflow:hidden;isolation:isolate;width:var(--mascot-size);height:var(--mascot-size);flex:0 0 var(--mascot-size);border-radius:50%;border:1px solid #ffab4a80;background:#232025}
 .brand-mascot img{position:absolute;max-width:none;width:235%;height:auto;left:-65%;top:-39%}
 @media(max-width:1100px){.brand{gap:8px}.brand-mascot{--mascot-size:46px}}
+
+#portrait .portrait-format-original{margin:0;justify-self:center;width:min(100%,360px);min-height:0;background:#191b20}
+#portrait .portrait-format-original .portrait-revue{position:static;width:100%;height:auto;object-fit:contain}
+#portrait .portrait-format-original .media-label{position:static;display:block;text-align:center;border-radius:0}
