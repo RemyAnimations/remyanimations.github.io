@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+ <defs>
+   <radialGradient id="l"><stop stop-color="#6e3013"/><stop offset=".48" stop-color="#382019"/><stop offset="1" stop-color="#17181c"/></radialGradient>
+   <linearGradient id="r" x2="1" y2="1"><stop stop-color="#ffce91"/><stop offset=".48" stop-color="#ff912e"/><stop offset="1" stop-color="#ac461a"/></linearGradient>
+ </defs>
+ <rect width="960" height="600" fill="url(#l)"/>
+ <circle cx="480" cy="278" r="165" fill="#19191d" stroke="url(#r)" stroke-width="2.5"/>
+ <circle cx="480" cy="278" r="190" fill="none" stroke="#ff9a49" stroke-opacity=".23"/>
+ <path d="M277 278h-47m500 0h-47" stroke="#ff9137" stroke-opacity=".45" stroke-width="2"/>
+ <g transform="translate(356 160) scale(.95)" fill="none" stroke="#ff9b48" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M56 172v-40c0-12 8-20 20-20h108c12 0 20 8 20 20v40M46 172h168v18c0 11-7 18-18 18H64c-11 0-18-7-18-18z"/>
+<path d="M58 143c15 0 17 10 30 10s16-10 29-10 16 10 29 10 16-10 29-10 16 10 28 10M88 112V88m42 24V74m42 38V88"/>
+<path stroke="#fff1df" d="M88 72c-11 0-10-12 0-20 10 8 11 20 0 20zm42-14c-11 0-10-12 0-20 10 8 11 20 0 20zm42 14c-11 0-10-12 0-20 10 8 11 20 0 20z"/>
+</g>
+ </svg>
