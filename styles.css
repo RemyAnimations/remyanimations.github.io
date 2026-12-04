@@ -39,3 +39,7 @@
 #portrait .portrait-format-original{margin:0;justify-self:center;width:min(100%,360px);min-height:0;background:#191b20}
 #portrait .portrait-format-original .portrait-revue{position:static;width:100%;height:auto;object-fit:contain}
 #portrait .portrait-format-original .media-label{position:static;display:block;text-align:center;border-radius:0}
+
+.regie-illustration{margin:0;min-height:0;align-self:center;background:#191b20;scroll-margin-top:100px}
+.split-media.regie-illustration img{position:static;width:100%;height:auto}
+.regie-illustration .media-label{position:static;display:block;text-align:center;border-radius:0}
