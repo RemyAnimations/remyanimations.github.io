@@ -12,11 +12,26 @@
     document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
     document.addEventListener('click', event => { if (!nav.contains(event.target) && !toggle.contains(event.target)) close(); });
   }
+  const params = new URLSearchParams(location.search);
+  const source = params.get('origine');
+  const reseaux = {facebook:'Facebook',instagram:'Instagram',linkedin:'LinkedIn'};
+  const reseau = Object.hasOwn(reseaux, source) ? reseaux[source] : '';
+  if (reseau) {
+    // Conserve uniquement le réseau annoncé par le lien, sans cookie ni identifiant.
+    document.querySelectorAll('a[href]').forEach(link => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#')) return;
+      const target = new URL(href, location.href);
+      if (target.origin !== location.origin ||
+          (target.pathname !== '/' && !target.pathname.endsWith('.html')) ||
+          target.searchParams.has('origine')) return;
+      target.searchParams.set('origine', source);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    });
+  }
   const form = document.querySelector('#devis-form');
   if (!form) return;
-  const params = new URLSearchParams(location.search);
   const villes = {amboise:'Amboise','chateau-renault':'Château-Renault',blois:'Blois'};
-  const source = params.get('origine');
   const ville = Object.hasOwn(villes, source) ? villes[source] : '';
   const preset = params.get('prestation');
   const values = {mariage:'Mariage',anniversaire:'Anniversaire',soiree:'Soirée dansante',animation:'Animation / option'};
@@ -35,6 +50,7 @@
     const data = new FormData(form);
     data.set('_subject', 'Rémy Animations : demande de devis');
     if (ville) data.set('Origine', 'Écran Pub-locales : ' + ville);
+    if (reseau) data.set('Origine', reseau);
     pending = true;
     button.disabled = true;
     feedback.textContent = 'Envoi en cours…';
