@@ -13,11 +13,12 @@
     document.addEventListener('click', event => { if (!nav.contains(event.target) && !toggle.contains(event.target)) close(); });
   }
   const params = new URLSearchParams(location.search);
-  const source = params.get('origine');
+  const chambray = 'chambray-les-tours';
+  const source = params.get('origine') || (params.get('utm_content') === chambray ? chambray : null);
   const reseaux = {facebook:'Facebook',instagram:'Instagram',linkedin:'LinkedIn'};
   const reseau = Object.hasOwn(reseaux, source) ? reseaux[source] : '';
-  if (reseau) {
-    // Conserve uniquement le réseau annoncé par le lien, sans cookie ni identifiant.
+  if (reseau || source === chambray) {
+    // Conserve le réseau ou le nouveau QR écran dans les liens, sans cookie ni identifiant.
     document.querySelectorAll('a[href]').forEach(link => {
       const href = link.getAttribute('href');
       if (!href || href.startsWith('#')) return;
@@ -31,7 +32,7 @@
   }
   const form = document.querySelector('#devis-form');
   if (!form) return;
-  const villes = {amboise:'Amboise','chateau-renault':'Château-Renault',blois:'Blois'};
+  const villes = {amboise:'Amboise','chateau-renault':'Château-Renault',blois:'Blois',[chambray]:'Chambray-lès-Tours'};
   const ville = Object.hasOwn(villes, source) ? villes[source] : '';
   const preset = params.get('prestation');
   const values = {mariage:'Mariage',anniversaire:'Anniversaire',soiree:'Soirée dansante',animation:'Animation / option'};
